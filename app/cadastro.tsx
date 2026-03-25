@@ -28,7 +28,7 @@ export default function CadastroScreen() {
   }
 
   function handleLogin() {
-    router.replace('/(tabs)');
+    router.replace('/login');
   }
 
   return (

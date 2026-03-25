@@ -59,6 +59,8 @@ export const DarkUi = {
   cameraFab: '#7C3AED',
 };
 
+export { CacadorTheme } from './cacador-theme';
+
 export const Fonts = Platform.select({
   ios: {
     /** iOS `UIFontDescriptorSystemDesignDefault` */

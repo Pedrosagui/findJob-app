@@ -1,59 +1,56 @@
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { Tabs } from 'expo-router';
 import React from 'react';
 
 import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { DarkUi } from '@/constants/theme';
+import { CacadorTheme } from '@/constants/cacador-theme';
 
 export default function TabLayout() {
   return (
     <Tabs
-      initialRouteName="vagas"
+      initialRouteName="feed"
       screenOptions={{
-        tabBarActiveTintColor: '#7DD3FC',
-        tabBarInactiveTintColor: DarkUi.textMuted,
-        tabBarStyle: {
-          backgroundColor: DarkUi.background,
-          borderTopColor: DarkUi.border,
-        },
         headerShown: false,
+        tabBarActiveTintColor: CacadorTheme.tabActive,
+        tabBarInactiveTintColor: CacadorTheme.tabInactive,
+        tabBarStyle: {
+          backgroundColor: CacadorTheme.tabBarBg,
+          borderTopColor: CacadorTheme.border,
+        },
+        tabBarLabelStyle: {
+          fontSize: 10,
+          fontWeight: '700',
+          letterSpacing: 0.4,
+        },
         tabBarButton: HapticTab,
       }}
     >
       <Tabs.Screen
-        name="vagas"
+        name="feed"
         options={{
-          title: 'Vagas',
-          tabBarIcon: ({ color }) => (
-            <IconSymbol size={26} name="briefcase.fill" color={color} />
-          ),
+          title: 'FEED',
+          tabBarIcon: ({ color }) => <MaterialIcons name="dashboard" size={24} color={color} />,
         }}
       />
       <Tabs.Screen
-        name="alertas"
+        name="status"
         options={{
-          title: 'Alertas',
-          tabBarIcon: ({ color }) => (
-            <IconSymbol size={26} name="bell.fill" color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="salvas"
-        options={{
-          title: 'Salvas',
-          tabBarIcon: ({ color }) => (
-            <IconSymbol size={26} name="bookmark.fill" color={color} />
-          ),
+          title: 'STATUS',
+          tabBarIcon: ({ color }) => <MaterialIcons name="bar-chart" size={24} color={color} />,
         }}
       />
       <Tabs.Screen
         name="perfil"
         options={{
-          title: 'Perfil',
-          tabBarIcon: ({ color }) => (
-            <IconSymbol size={26} name="person.crop.circle.fill" color={color} />
-          ),
+          title: 'PERFIL',
+          tabBarIcon: ({ color }) => <MaterialIcons name="person" size={24} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="ajustes"
+        options={{
+          title: 'AJUSTES',
+          tabBarIcon: ({ color }) => <MaterialIcons name="settings" size={24} color={color} />,
         }}
       />
     </Tabs>
